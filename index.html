@@ -1554,18 +1554,7 @@
         consCode: '24',
         consGstin: '',
         autoRound: true,
-        items: [
-          {
-            pkgs: '',
-            title: 'Plastic Bags',
-            sub: '',
-            hsn: '3923',
-            qty: 0,
-            unit: 'Kgs.',
-            rate: 0,
-            gstRate: 18
-          }
-        ]
+        items: []
       };
 
       const APPS_SCRIPT_TEMPLATE = `const SHEET_ID = ''; // Optional: Paste your Alfa Inv Google Sheet ID, or leave blank if bound to the Sheet
@@ -2401,7 +2390,7 @@ function sheetToObjects(sheet) {
           <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2" data-item-idx="${idx}">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-600">Item #${idx + 1}</span>
-              ${state.current.items.length > 1 ? `<button type="button" class="btn-remove-item text-xs text-red-600 hover:underline font-medium" data-idx="${idx}">Remove</button>` : ''}
+              <button type="button" class="btn-remove-item text-xs text-red-600 hover:underline font-medium" data-idx="${idx}">Remove</button>
             </div>
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-8">
@@ -2434,7 +2423,7 @@ function sheetToObjects(sheet) {
               </div>
             </div>
           </div>
-        `).join('');
+        `).join('') || '<div class="text-center py-4 text-xs text-slate-500 border border-dashed border-emerald-300 rounded-lg bg-white/60">No items added yet. Select an item from the dropdown above (or click <strong>+ Blank Row</strong>).</div>';
       }
 
       function syncDocTypeTabs() {
@@ -3441,7 +3430,7 @@ function sheetToObjects(sheet) {
             buyerName: '', buyerAddr: '', buyerState: 'Gujarat', buyerCode: '24', buyerGstin: '',
             sameAsBuyer: true, consName: '', consAddr: '', consState: 'Gujarat', consCode: '24', consGstin: '',
             autoRound: true,
-            items: [{ pkgs: '', title: 'Plastic Bags', sub: '', hsn: '3923', qty: 0, unit: 'Kgs.', rate: 0, gstRate: 18 }]
+            items: []
           };
           populateFormFromCurrent();
           showToast('Started new blank document.');
