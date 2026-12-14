@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alfa-inv-v7';
+const CACHE_NAME = 'alfa-inv-v8';
 const ASSETS = [
   './',
   './index.html',
